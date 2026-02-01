@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secret - Website Builder</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+  <!-- ==================== NAVIGATION ==================== -->
+<nav class="bg-white shadow-sm sticky top-0 z-50 px-4 sm:px-6 md:px-8 py-4">
+
+  <div class="flex items-center justify-between max-w-7xl mx-auto">
+
+    <!-- Logo -->
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Secret</h1>
+
+    <!-- Hamburger button - visible on mobile & tablet -->
+    <button 
+      id="menu-toggle" 
+      class="md:hidden text-gray-700 focus:outline-none z-50"
+      aria-label="Toggle menu"
+    >
+      <svg id="hamburger" class="w-8 h-8 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+      <svg id="cross" class="w-8 h-8 hidden transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-10">
+
+      <ul class="flex items-center gap-8 text-base lg:text-lg">
+        <li><a href="#" class="text-gray-700 hover:text-sky-600 font-medium transition-colors">HOME</a></li>
+        <li><a href="#" class="text-gray-700 hover:text-sky-600 font-medium transition-colors">CONTACT</a></li>
+        <li><a href="#" class="text-gray-700 hover:text-sky-600 font-medium transition-colors">MENU</a></li>
+      </ul>
+
+      <button class="bg-rose-500 hover:bg-rose-600 text-white font-medium px-7 py-2.5 rounded-full transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+        Login
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu (Sidebar) -->
+  <div id="mobile-menu" 
+       class="fixed inset-y-0 right-0 w-72 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-40 md:hidden overflow-y-auto">
+
+    <div class="flex flex-col h-full p-6 pt-20">
+
+      <!-- Close area (optional) -->
+      <div class="absolute top-4 right-4 md:hidden">
+        <!-- already handled by toggle button -->
+      </div>
+
+      <ul class="flex flex-col gap-6 text-lg font-medium text-gray-800">
+        <li><a href="#" class="block py-3 px-4 hover:bg-gray-100 rounded-lg transition">HOME</a></li>
+        <li><a href="#" class="block py-3 px-4 hover:bg-gray-100 rounded-lg transition">CONTACT</a></li>
+        <li><a href="#" class="block py-3 px-4 hover:bg-gray-100 rounded-lg transition">MENU</a></li>
+      </ul>
+
+      <div class="mt-10">
+        <button class="w-full bg-rose-500 hover:bg-rose-600 text-white font-medium py-3.5 rounded-full transition shadow-md">
+          Login
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Overlay (dark background when menu is open) -->
+  <div id="overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden z-30"></div>
+
+</nav>
+
+<!-- JavaScript for toggle -->
+<script>
+  const toggleBtn = document.getElementById('menu-toggle');
+  const hamburger = document.getElementById('hamburger');
+  const cross = document.getElementById('cross');
+  const menu = document.getElementById('mobile-menu');
+  const overlay = document.getElementById('overlay');
+
+  toggleBtn.addEventListener('click', () => {
+    menu.classList.toggle('translate-x-full');
+    menu.classList.toggle('translate-x-0');
+    
+    overlay.classList.toggle('opacity-0');
+    overlay.classList.toggle('pointer-events-none');
+    overlay.classList.toggle('pointer-events-auto');
+    
+    hamburger.classList.toggle('hidden');
+    cross.classList.toggle('hidden');
+    
+    // Optional: prevent body scroll when menu is open
+    document.body.classList.toggle('overflow-hidden');
+  });
+
+  // Close menu when clicking overlay
+  overlay.addEventListener('click', () => {
+    menu.classList.add('translate-x-full');
+    menu.classList.remove('translate-x-0');
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    overlay.classList.remove('pointer-events-auto');
+    hamburger.classList.remove('hidden');
+    cross.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  });
+</script>
+
+<style>
+  /* Optional - smooth body transition when menu opens */
+  body.overflow-hidden {
+    transition: all 0.3s ease;
+  }
+</style>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 lg:px-12 py-12 md:py-20 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+      <!-- Left - Text -->
+      <div class="space-y-6 md:space-y-8 lg:space-y-10">
+        <h1 class="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold leading-tight bg-gradient-to-r from-purple-700 to-indigo-700 bg-clip-text text-transparent">
+          CREATE YOUR WEBSITE
+        </h1>
+
+        <div class="space-y-4 text-lg md:text-xl text-gray-700">
+          <p class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-green-600 text-2xl"></i>
+            Free domain name
+          </p>
+          <p class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-green-600 text-2xl"></i>
+            Build your site fast, with AI
+          </p>
+        </div>
+
+        <div class="pt-4 pb-6">
+          <p class="text-2xl sm:text-3xl font-bold text-gray-900">
+            From <span class="text-purple-700">Rs.399</span>/month
+          </p>
+          <p class="text-lg font-medium text-purple-700 mt-1.5">+ 3 months free</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold text-lg px-9 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            Claim Your Deal
+          </button>
+          <button class="border-2 border-purple-200 hover:border-purple-400 text-purple-700 font-semibold text-lg px-9 py-3.5 rounded-full transition-all duration-300">
+            See How It Works
+          </button>
+        </div>
+
+        <p class="flex items-center gap-3 text-gray-600 text-base sm:text-lg pt-5">
+          <i class="fa-solid fa-shield-halved text-blue-600 text-xl"></i>
+          30-day money-back guarantee – no questions asked
+        </p>
+      </div>
+
+      <!-- Right - Image -->
+      <div class="relative mt-8 lg:mt-0">
+<img
+  src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+  alt="Modern website builder workspace"
+  class="rounded-3xl shadow-2xl shadow-purple-300/30 w-full h-auto object-cover transition-all duration-500 hover:scale-[1.03]"
+/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING SECTION ==================== -->
+  <section class="py-16 md:py-20 lg:py-24 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 md:mb-16">
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 mb-3">
+          New Year's Sale
+        </h2>
+        <p class="text-xl md:text-2xl text-gray-700 font-medium">
+          Make your move — massive discounts now
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
+        <!-- Premium Card -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="bg-lime-400 text-white text-center py-3 font-bold text-lg">
+            80% OFF — Limited Time
+          </div>
+          <div class="p-8 md:p-10">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Premium Website Builder</h3>
+            <p class="text-gray-600 mb-8">Get the essentials to create a professional website</p>
+
+            <div class="mb-8">
+              <p class="text-gray-500 line-through text-lg">Rs. 1,999 /mo</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-5xl md:text-6xl font-extrabold text-gray-900">399</span>
+                <span class="text-2xl font-semibold text-gray-600">/mo</span>
+              </div>
+              <p class="text-violet-600 font-medium mt-1">+ 2 months free</p>
+            </div>
+
+            <button class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 mb-6 text-lg">
+              Choose Premium Plan
+            </button>
+
+            <div class="space-y-4 text-gray-700">
+              <p class="flex items-center gap-3"><i class="fa-solid fa-globe text-indigo-500"></i><strong>1</strong> website</p>
+              <p class="flex items-center gap-3"><i class="fa-regular fa-file-lines text-indigo-500"></i><strong>5</strong> website pages</p>
+              <p class="flex items-center gap-3"><i class="fa-solid fa-coins text-indigo-500"></i><strong>2 GB</strong> storage</p>
+            </div>
+
+            <div class="mt-10">
+              <p class="text-xl font-semibold mb-4">Premium benefits:</p>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start gap-3"><i class="fa-regular fa-circle-check text-green-600 mt-1"></i>Free domain for 1 year</li>
+                <li class="flex items-start gap-3"><i class="fa-regular fa-circle-check text-green-600 mt-1"></i>AI Website Builder – sites in minutes</li>
+                <li class="flex items-start gap-3"><i class="fa-regular fa-circle-check text-green-600 mt-1"></i>170+ designer-made templates</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Card -->
+        <div class="bg-white rounded-2xl shadow-2xl border-2 border-violet-500/30 overflow-hidden relative hover:-translate-y-2 transition-all duration-300">
+          <div class="absolute top-0 right-0 bg-violet-600 text-white px-5 py-1 text-[] font-bold rounded-bl-xl">
+            Most Popular
+          </div>
+          <div class="bg-lime-400 text-white text-center py-3 font-bold text-lg">
+            76% OFF — Limited Time
+          </div>
+          <div class="p-8 md:p-10">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Business Website Builder</h3>
+            <p class="text-gray-600 mb-8">Grow faster with AI tools + full e-commerce features</p>
+
+            <div class="mb-8">
+              <p class="text-gray-500 line-through text-lg">Rs. 2,499 /mo</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-5xl md:text-6xl font-extrabold text-gray-900">599</span>
+                <span class="text-2xl font-semibold text-gray-600">/mo</span>
+              </div>
+              <p class="text-violet-600 font-medium mt-1">+ 2 months free</p>
+            </div>
+
+            <button class="w-full bg-gradient-to-r from-black to-gray-900 hover:from-gray-900 hover:to-black text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 mb-6 text-lg">
+              Choose Business Plan
+            </button>
+
+            <div class="space-y-4 text-gray-700">
+              <p class="flex items-center gap-3"><i class="fa-solid fa-globe text-indigo-500"></i><strong>50</strong> websites</p>
+              <p class="flex items-center gap-3"><i class="fa-regular fa-file-lines text-indigo-500"></i><strong>Unlimited</strong> pages</p>
+              <p class="flex items-center gap-3"><i class="fa-solid fa-coins text-indigo-500"></i><strong>50 GB</strong> storage</p>
+            </div>
+
+            <div class="mt-10">
+              <p class="text-xl font-semibold mb-4">Business benefits:</p>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start gap-3"><i class="fa-regular fa-circle-check text-green-600 mt-1"></i>Sell up to 1000 products</li>
+                <li class="flex items-start gap-3"><i class="fa-regular fa-circle-check text-green-600 mt-1"></i>0% transaction fees – keep 100%</li>
+                <li class="flex items-start gap-3"><i class="fa-regular fa-circle-check text-green-600 mt-1"></i>100+ payment methods</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 EASY STEPS SECTION ==================== -->
+  <section class="py-16 md:py-20 lg:py-24 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 xl:gap-20 items-center">
+
+        <!-- Left - Text + Steps -->
+        <div class="space-y-12 md:space-y-14 lg:space-y-16 order-2 lg:order-1">
+          <h2 class="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
+            Create your dream website<br class="hidden sm:block">
+            <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">in just 3 steps</span>
+          </h2>
+
+          <div class="space-y-10">
+            <div class="flex gap-6">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg flex-shrink-0">
+                1
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-3xl font-bold text-gray-900">Choose your way</h3>
+                <p class="text-lg text-gray-700">Let AI build a custom website instantly or pick from 150+ stunning templates.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-6">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg flex-shrink-0">
+                2
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-3xl font-bold text-gray-900">Make it yours</h3>
+                <p class="text-lg text-gray-700">Drag & drop editor, AI text & images — create exactly what you want.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-6">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg flex-shrink-0">
+                3
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-3xl font-bold text-gray-900">Publish & shine</h3>
+                <p class="text-lg text-gray-700">One-click launch with free domain, SSL & fast hosting.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <button class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xl px-12 py-5 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5">
+              Start Building Now — It's Free
+            </button>
+          </div>
+        </div>
+
+        <!-- Right - Image -->
+        <div class="relative order-1 lg:order-2 mt-8 lg:mt-0">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-indigo-300/30 bg-gradient-to-br from-indigo-50 to-purple-50 p-6">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2070"
+              alt="Modern website builder interface"
+              class="rounded-2xl w-full h-auto object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <div class="absolute -bottom-12 -right-12 w-72 h-72 bg-purple-400/10 rounded-full blur-3xl -z-10"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SELL ONLINE FASTER WITH AI ==================== -->
+  <section class="bg-gray-100">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0">
+      <div class="relative overflow-hidden">
+        <img
+  src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+  alt="Modern website builder workspace"
+  class="rounded-3xl shadow-2xl shadow-purple-300/30 w-full h-auto object-cover transition-all duration-500 hover:scale-[1.03]"
+/>
+      </div>
+
+      <div class="bg-gradient-to-br from-gray-900 to-black text-white px-6 py-12 md:px-12 md:py-16 lg:py-20 flex items-center">
+        <div class="max-w-xl mx-auto space-y-8">
+          <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+            Start selling online faster<br class="hidden sm:block">
+            <span class="text-indigo-400">with AI</span>
+          </h2>
+
+          <div class="space-y-6 text-lg text-gray-200">
+            <p class="flex items-start gap-4">
+              <i class="fa-solid fa-check text-green-400 text-xl mt-1"></i>
+              Describe your store — AI builds high-converting storefront & product pages
+            </p>
+            <p class="flex items-start gap-4">
+              <i class="fa-solid fa-check text-green-400 text-xl mt-1"></i>
+              Upload images → AI generates descriptions & removes backgrounds instantly
+            </p>
+            <p class="flex items-start gap-4">
+              <i class="fa-solid fa-check text-green-400 text-xl mt-1"></i>
+              Sell up to 1000 products — 100+ payment methods, <strong>zero hidden fees</strong>
+            </p>
+          </div>
+
+          <button class="bg-white hover:bg-gray-100 text-black font-semibold text-lg px-10 py-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto">
+            Choose Your Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHOOSE TEMPLATE SECTION ==================== -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+        Choose a template that
+        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">inspires you</span>
+      </h2>
+
+      <p class="text-lg sm:text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        150+ responsive, designer-made templates perfect for businesses, online stores, portfolios, landing pages, blogs and more.
+      </p>
+
+      <div class="mt-12">
+        <button class="bg-black hover:bg-gray-900 text-white font-bold text-xl px-14 py-5 rounded-2xl shadow-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl">
+          Get Started Now
+        </button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
